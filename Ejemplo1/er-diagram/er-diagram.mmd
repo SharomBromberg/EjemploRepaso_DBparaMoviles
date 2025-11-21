@@ -1,0 +1,29 @@
+erDiagram
+cliente{
+    id_cliente int fk
+    nombre_cliente string
+    ciudad int
+}
+Detalle_orden{
+    id_orden int PK
+    fecha datetime
+    id_cliente int fk
+    id_empleado int fk
+
+}
+
+Empleado{ 
+    id_empleado int PK
+    nombre_empleado string
+    cargo string
+}
+
+Platos{
+    id_plato int PK
+    nombre_plato string
+    precio int
+}
+
+Empleado||--|{cliente: "Atiende" 
+cliente||--|{Detalle_orden: "Pide"
+Detalle_orden ||--|{ Platos: "TIENE"

@@ -1,0 +1,33 @@
+erDiagram
+    CLIENTES {
+        int NumCliente PK
+        string NombreCliente
+        string Cliente
+        string Direccion
+        string Barrio
+        string Ciudad
+        string CodigoPostal
+    }
+
+    FACTURAS {
+        int NumFactura PK
+        date Fecha
+        int NumCliente FK
+    }
+
+    ARTICULOS {
+        int CodArticulo PK
+        string Articulo
+        decimal Precio
+    }
+
+    DETALLE_FACTURA {
+        int NumFactura PK, FK
+        int LineaFactura PK
+        int CodArticulo FK
+        int Cantidad
+    }
+
+    CLIENTES ||--o{ FACTURAS : "Obtiene"
+    FACTURAS ||--o{ DETALLE_FACTURA : "incluye líneas"
+    ARTICULOS ||--o{ DETALLE_FACTURA : "es vendido en"
